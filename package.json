@@ -1,0 +1,208 @@
+{
+  "name": "kokoro-voice",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "title": "Kokoro Voice",
+  "description": "Read selected text aloud locally with Kokoro TTS.",
+  "icon": "extension-icon.png",
+  "author": "thierry",
+  "categories": [
+    "Productivity"
+  ],
+  "keywords": [
+    "tts",
+    "speech",
+    "voice",
+    "read aloud",
+    "kokoro",
+    "portuguese"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thierrycast/kokoro-voice.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Thierrycast/kokoro-voice/issues"
+  },
+  "homepage": "https://github.com/Thierrycast/kokoro-voice#readme",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "commands": [
+    {
+      "name": "read-selected-text",
+      "title": "Read Selected Text",
+      "subtitle": "Kokoro Voice",
+      "description": "Read the currently selected text aloud with the active Kokoro voice.",
+      "mode": "no-view",
+      "keywords": [
+        "speak",
+        "listen",
+        "ler",
+        "ouvir"
+      ]
+    },
+    {
+      "name": "speak-text",
+      "title": "Speak Text",
+      "subtitle": "Kokoro Voice",
+      "description": "Enter or paste text and choose a voice before speaking it.",
+      "mode": "view"
+    },
+    {
+      "name": "choose-voice",
+      "title": "Choose Voice",
+      "subtitle": "Kokoro Voice",
+      "description": "Choose the default voice or preview any available voice.",
+      "mode": "view"
+    },
+    {
+      "name": "stop-speaking",
+      "title": "Stop Speaking",
+      "subtitle": "Kokoro Voice",
+      "description": "Stop the current Kokoro Voice playback.",
+      "mode": "no-view"
+    },
+    {
+      "name": "setup-kokoro",
+      "title": "Setup Kokoro",
+      "subtitle": "Kokoro Voice",
+      "description": "Install, verify, and test the local Kokoro runtime.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "pythonPath",
+      "title": "Python Executable",
+      "description": "Optional Python 3.10–3.12 executable used only to install the isolated runtime. Leave empty for automatic detection.",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "/opt/homebrew/bin/python3 or C:\\Python312\\python.exe"
+    },
+    {
+      "name": "defaultSpeed",
+      "title": "Default Speed",
+      "description": "Default speech speed for Read Selected Text.",
+      "type": "dropdown",
+      "required": true,
+      "default": "1.0",
+      "data": [
+        {
+          "title": "0.75× — Relaxed",
+          "value": "0.75"
+        },
+        {
+          "title": "0.9× — Calm",
+          "value": "0.9"
+        },
+        {
+          "title": "1.0× — Natural",
+          "value": "1.0"
+        },
+        {
+          "title": "1.15× — Quick",
+          "value": "1.15"
+        },
+        {
+          "title": "1.3× — Fast",
+          "value": "1.3"
+        },
+        {
+          "title": "1.5× — Very Fast",
+          "value": "1.5"
+        }
+      ]
+    },
+    {
+      "name": "idleMinutes",
+      "title": "Runtime Idle Timeout",
+      "description": "Unload the local model after this period without requests to release memory.",
+      "type": "dropdown",
+      "required": true,
+      "default": "15",
+      "data": [
+        {
+          "title": "5 minutes",
+          "value": "5"
+        },
+        {
+          "title": "15 minutes",
+          "value": "15"
+        },
+        {
+          "title": "30 minutes",
+          "value": "30"
+        },
+        {
+          "title": "1 hour",
+          "value": "60"
+        },
+        {
+          "title": "Never",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "name": "maxCharacters",
+      "title": "Maximum Selection Length",
+      "description": "Protects the runtime from accidentally reading an unexpectedly large selection.",
+      "type": "dropdown",
+      "required": true,
+      "default": "12000",
+      "data": [
+        {
+          "title": "5,000 characters",
+          "value": "5000"
+        },
+        {
+          "title": "12,000 characters",
+          "value": "12000"
+        },
+        {
+          "title": "25,000 characters",
+          "value": "25000"
+        }
+      ]
+    },
+    {
+      "name": "servicePort",
+      "title": "Local Service Port",
+      "description": "Port used by the loopback-only Kokoro service. Change only if the default conflicts with another application.",
+      "type": "textfield",
+      "required": true,
+      "default": "17860"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.104.23"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "eslint": "^9.24.0",
+    "prettier": "^3.5.3",
+    "react": "^19.1.0",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "esbuild": "0.28.1"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "typecheck": "tsc --noEmit",
+    "test:runtime": "python -m unittest discover -s tests",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
