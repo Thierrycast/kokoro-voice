@@ -1,6 +1,5 @@
 # Kokoro Voice for Raycast
 
-[![CI](https://github.com/Thierrycast/kokoro-voice/actions/workflows/ci.yml/badge.svg)](https://github.com/Thierrycast/kokoro-voice/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/github/v/release/Thierrycast/kokoro-voice)](https://github.com/Thierrycast/kokoro-voice/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3da639.svg)](LICENSE)
 
